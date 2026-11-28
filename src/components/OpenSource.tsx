@@ -40,7 +40,7 @@ const CONTRIBUTIONS: Contribution[] = [
   { org: "microsoft", repo: "kiota-python", pr: 925, issue: 924, status: "merged", lang: "Python", summary: "RequestInformation.url crashed on timedelta path or query parameters", note: "Merged 2026-11-27" },
   { org: "microsoft", repo: "kiota-serialization-json-go", pr: 247, status: "merged", lang: "Go", summary: "WriteTimeValue dropped fractional seconds, so round trips lost precision", note: "Merged 2026-11-27" },
   { org: "microsoft", repo: "kiota-typescript", pr: 2243, status: "merged", lang: "TypeScript", summary: "RedirectHandler treated relative URLs containing :// as absolute", note: "Merged 2026-11-27" },
-  { org: "google", repo: "go-github", pr: 4738, issue: 4737, status: "approved", lang: "Go", summary: "Invitation teams URL never decoded because of a wrong JSON tag", note: "Approved, waiting on a 2nd LGTM" },
+  { org: "google", repo: "go-github", pr: 4738, issue: 4737, status: "approved", lang: "Go", summary: "Invitation teams URL never decoded because of a wrong JSON tag (2/2 approvals, waiting to merge)", note: "Approved 2/2, waiting to merge" },
   { org: "slackapi", repo: "python-slack-sdk", pr: 2082, issue: 2081, status: "approved", lang: "Python", summary: "AuthorizeUrlGenerator didn't URL-encode redirect_uri, state and other query values", note: "Milestone 3.48.1" },
   { org: "slackapi", repo: "bolt-python", pr: 1629, issue: 1628, status: "review", lang: "Python", summary: "Form bodies containing the word \"payload\" were parsed as empty", note: "Milestone \"next\"" },
   { org: "meta", repo: "prophet", pr: 2796, status: "review", lang: "Python", summary: "plot_plotly raised ValueError on every call because of DataFrame truthiness" },
@@ -49,6 +49,13 @@ const CONTRIBUTIONS: Contribution[] = [
   { org: "google", repo: "adk-js", pr: 1406, issue: 1405, status: "review", lang: "TypeScript", summary: "genaiSchemaToJsonSchema now admits null for nullable schemas" },
   { org: "google", repo: "adk-js", pr: 1409, issue: 1407, status: "review", lang: "TypeScript", summary: "toGeminiSchema kept description and constraints beside an optional anyOf" },
   { org: "google", repo: "adk-js", pr: 1410, issue: 1408, status: "review", lang: "TypeScript", summary: "deleteArtifact no longer deletes artifacts nested under the deleted name" },
+  { org: "microsoft", repo: "kiota-serialization-form-go", pr: 181, status: "review", lang: "Go", summary: "WriteTimeValue dropped fractional seconds (same bug as json-go #247)" },
+  { org: "microsoft", repo: "kiota-abstractions-go", pr: 332, status: "review", lang: "Go", summary: "Date-time query and path parameters were rounded down to the second" },
+  { org: "microsoft", repo: "kiota-abstractions-go", pr: 333, status: "review", lang: "Go", summary: "Time-slice path parameters ignored sanitizing, and a nil entry panicked" },
+  { org: "google", repo: "adk-python", pr: 8430, status: "review", lang: "Python", summary: "OpenAPI $ref resolution ignored JSON Pointer escapes, silently dropping parameters" },
+  { org: "google", repo: "adk-python", pr: 8431, status: "review", lang: "Python", summary: "ApigeeLlm sent Gemini-format tool schemas to OpenAI-compatible endpoints" },
+  { org: "aws", repo: "aws-sdk-pandas", pr: 3595, status: "review", lang: "Python", summary: "copy_from_files raised UnsupportedType for Parquet/ORC map columns" },
+  { org: "aws", repo: "aws-sdk-pandas", pr: 3596, status: "review", lang: "Python", summary: "Athena query cache lowercased string literals, so 'bob' returned results for 'Bob'" },
 ];
 
 const ORGS = ["Uber", "Meta", "Google", "Microsoft", "Netflix", "Slack", "py-why", "AWS"];
@@ -60,6 +67,8 @@ const ACTIVITY = [
   { date: "11-26", text: "PRs to Uber, Meta, py-why, Netflix, Microsoft, Google" },
   { date: "11-27", text: "uber/causalml #1075 MERGED · go-github approved", highlight: true },
   { date: "11-27", text: "microsoft kiota-python, kiota-json-go, kiota-typescript MERGED", highlight: true },
+  { date: "11-28", text: "go-github #4738 gets its 2nd approval" },
+  { date: "11-28", text: "7 new PRs: Kiota Go ×3, google/adk-python ×2, aws-sdk-pandas ×2" },
 ];
 
 const STATUS_META: Record<PRStatus, { label: string; className: string; Icon: typeof GitMerge }> = {
@@ -153,6 +162,7 @@ const MERGED: MergedPR[] = [
     repo: "kiota-python",
     pr: 925,
     issue: 924,
+    commit: "d26d813",
     lang: "Python",
     area: "Microsoft · API client generator",
     mergedBy: "baywet",
@@ -174,6 +184,7 @@ const MERGED: MergedPR[] = [
     org: "microsoft",
     repo: "kiota-serialization-json-go",
     pr: 247,
+    commit: "f466ca6",
     lang: "Go",
     area: "Microsoft · JSON serialization",
     mergedBy: "baywet",
@@ -195,6 +206,7 @@ const MERGED: MergedPR[] = [
     org: "microsoft",
     repo: "kiota-typescript",
     pr: 2243,
+    commit: "32bf54b",
     lang: "TypeScript",
     area: "Microsoft · HTTP middleware",
     mergedBy: "baywet",
