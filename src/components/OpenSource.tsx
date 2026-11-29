@@ -40,7 +40,7 @@ const CONTRIBUTIONS: Contribution[] = [
   { org: "microsoft", repo: "kiota-python", pr: 925, issue: 924, status: "merged", lang: "Python", summary: "RequestInformation.url crashed on timedelta path or query parameters", note: "Merged 2026-11-27" },
   { org: "microsoft", repo: "kiota-serialization-json-go", pr: 247, status: "merged", lang: "Go", summary: "WriteTimeValue dropped fractional seconds, so round trips lost precision", note: "Merged 2026-11-27" },
   { org: "microsoft", repo: "kiota-typescript", pr: 2243, status: "merged", lang: "TypeScript", summary: "RedirectHandler treated relative URLs containing :// as absolute", note: "Merged 2026-11-27" },
-  { org: "google", repo: "go-github", pr: 4738, issue: 4737, status: "approved", lang: "Go", summary: "Invitation teams URL never decoded because of a wrong JSON tag (2/2 approvals, waiting to merge)", note: "Approved 2/2, waiting to merge" },
+  { org: "google", repo: "go-github", pr: 4738, issue: 4737, status: "merged", lang: "Go", summary: "Invitation teams URL never decoded because of a wrong JSON tag", note: "Merged 2026-11-28" },
   { org: "slackapi", repo: "python-slack-sdk", pr: 2082, issue: 2081, status: "approved", lang: "Python", summary: "AuthorizeUrlGenerator didn't URL-encode redirect_uri, state and other query values", note: "Milestone 3.48.1" },
   { org: "slackapi", repo: "bolt-python", pr: 1629, issue: 1628, status: "review", lang: "Python", summary: "Form bodies containing the word \"payload\" were parsed as empty", note: "Milestone \"next\"" },
   { org: "meta", repo: "prophet", pr: 2796, status: "review", lang: "Python", summary: "plot_plotly raised ValueError on every call because of DataFrame truthiness" },
@@ -69,6 +69,7 @@ const ACTIVITY = [
   { date: "11-27", text: "microsoft kiota-python, kiota-json-go, kiota-typescript MERGED", highlight: true },
   { date: "11-28", text: "go-github #4738 gets its 2nd approval" },
   { date: "11-28", text: "7 new PRs: Kiota Go ×3, google/adk-python ×2, aws-sdk-pandas ×2" },
+  { date: "11-28", text: "google/go-github #4738 MERGED · 5 merged PRs", highlight: true },
 ];
 
 const STATUS_META: Record<PRStatus, { label: string; className: string; Icon: typeof GitMerge }> = {
@@ -224,6 +225,31 @@ const MERGED: MergedPR[] = [
     before: "absolute if the value contains ://",
     after: "absolute only if it starts with a scheme://",
     chips: ["Broken redirects", "Scheme-anchored check", "End-to-end test"],
+  },
+  {
+    org: "google",
+    repo: "go-github",
+    pr: 4738,
+    issue: 4737,
+    commit: "f72f292",
+    lang: "Go",
+    area: "Google · GitHub API client",
+    mergedBy: "gmlewis",
+    title: "The field that never decoded",
+    story: (
+      <>
+        <code className="oss-code">Invitation.InvitationTeamURL</code> was tagged{" "}
+        <code className="oss-code">invitation_team_url</code>, but the GitHub API sends{" "}
+        <code className="oss-code">invitation_teams_url</code>, so the field{" "}
+        <span className="oss-bad">was always empty</span>. Shipped as a breaking <code className="oss-code">fix!:</code>{" "}
+        rename at the maintainer&apos;s request, with two approvals.
+      </>
+    ),
+    diffHead: "type Invitation struct",
+    diffTag: "+ fixed test fixtures",
+    before: 'InvitationTeamURL  `json:"invitation_team_url"`',
+    after: 'InvitationTeamsURL `json:"invitation_teams_url"`',
+    chips: ["Silently empty field", "Tag fix + rename", "Fixture tests"],
   },
 ];
 
