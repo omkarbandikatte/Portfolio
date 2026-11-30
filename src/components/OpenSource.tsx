@@ -43,8 +43,8 @@ const CONTRIBUTIONS: Contribution[] = [
   { org: "google", repo: "go-github", pr: 4738, issue: 4737, status: "merged", lang: "Go", summary: "Invitation teams URL never decoded because of a wrong JSON tag", note: "Merged 2026-11-28" },
   { org: "microsoft", repo: "kiota-serialization-form-go", pr: 181, status: "merged", lang: "Go", summary: "WriteTimeValue dropped fractional seconds (same bug as json-go #247)", note: "Merged 2026-11-30" },
   { org: "microsoft", repo: "kiota-abstractions-go", pr: 333, status: "merged", lang: "Go", summary: "Time-slice path parameters ignored sanitizing, and a nil entry panicked", note: "Merged 2026-11-30" },
-  { org: "slackapi", repo: "python-slack-sdk", pr: 2082, issue: 2081, status: "approved", lang: "Python", summary: "AuthorizeUrlGenerator didn't URL-encode redirect_uri, state and other query values", note: "Milestone 3.48.1" },
-  { org: "microsoft", repo: "kiota-abstractions-go", pr: 332, status: "review", lang: "Go", summary: "Date-time query and path parameters were rounded down to the second (conflict fixed, awaiting re-approval)", note: "Needs re-approval" },
+  { org: "microsoft", repo: "kiota-abstractions-go", pr: 332, status: "merged", lang: "Go", summary: "Date-time query and path parameters were rounded down to the second", note: "Merged 2026-11-30" },
+  { org: "slackapi", repo: "python-slack-sdk", pr: 2082, issue: 2081, status: "merged", lang: "Python", summary: "AuthorizeUrlGenerator didn't URL-encode redirect_uri, state and other query values", note: "Merged 2026-11-30" },
   { org: "slackapi", repo: "bolt-python", pr: 1629, issue: 1628, status: "review", lang: "Python", summary: "Form bodies containing the word \"payload\" were parsed as empty", note: "Milestone \"next\"" },
   { org: "meta", repo: "prophet", pr: 2796, status: "review", lang: "Python", summary: "plot_plotly raised ValueError on every call because of DataFrame truthiness" },
   { org: "py-why", repo: "EconML", pr: 1090, status: "review", lang: "Python", summary: "individualized_policy didn't scale treatment costs for continuous treatments" },
@@ -72,7 +72,8 @@ const ACTIVITY = [
   { date: "11-28", text: "google/go-github #4738 MERGED · 5 merged PRs", highlight: true },
   { date: "11-29", text: "adk-python #8430: applied a reviewer's fallback suggestion" },
   { date: "11-30", text: "kiota form-go #181 + abstractions-go #333 MERGED · 7 merged", highlight: true },
-  { date: "11-30", text: "abstractions-go #332: resolved merge conflict, awaiting re-approval" },
+  { date: "11-30", text: "abstractions-go #332: resolved merge conflict with #333" },
+  { date: "11-30", text: "kiota abstractions-go #332 + python-slack-sdk #2082 MERGED · 9 merged", highlight: true },
 ];
 
 const STATUS_META: Record<PRStatus, { label: string; className: string; Icon: typeof GitMerge }> = {
@@ -295,6 +296,52 @@ const MERGED: MergedPR[] = [
     before: "normalizeParameters(original value)",
     after: "normalizeParameters(sanitized value)",
     chips: ["Wrong format + panic", "Use sanitized value", "Nil-entry test"],
+  },
+  {
+    org: "microsoft",
+    repo: "kiota-abstractions-go",
+    pr: 332,
+    commit: "911fd1c",
+    lang: "Go",
+    area: "Microsoft · request abstractions",
+    mergedBy: "baywet",
+    title: "The seconds rounded off every request",
+    story: (
+      <>
+        <code className="oss-code">sanitizeValue</code> formatted date-time query and path parameters with{" "}
+        <code className="oss-code">RFC3339</code>, <span className="oss-bad">rounding them down to the second</span>, while
+        the .NET and Java clients keep fractions. Merged after resolving a conflict with #333 and getting re-approved.
+      </>
+    ),
+    diffHead: "sanitizeValue",
+    diffTag: "+ fractional-seconds test",
+    before: "time.Time → RFC3339 (whole seconds)",
+    after: "time.Time, *time.Time, slices → RFC3339Nano",
+    chips: ["Rounded timestamps", "RFC3339Nano", "Conflict resolved"],
+  },
+  {
+    org: "slackapi",
+    repo: "python-slack-sdk",
+    pr: 2082,
+    issue: 2081,
+    commit: "4ae2f75",
+    lang: "Python",
+    area: "Slack · Python SDK",
+    mergedBy: "WilliamBergamin",
+    tag: "Ships in 3.48.1",
+    title: "The OAuth URL that wasn't encoded",
+    story: (
+      <>
+        <code className="oss-code">AuthorizeUrlGenerator</code> put <code className="oss-code">redirect_uri</code>,{" "}
+        <code className="oss-code">state</code> and the other query values into the authorize URL{" "}
+        <span className="oss-bad">without URL-encoding them</span>. Approved by two Slack maintainers.
+      </>
+    ),
+    diffHead: "AuthorizeUrlGenerator",
+    diffTag: "milestone 3.48.1",
+    before: "query values inserted as-is",
+    after: "every query value URL-encoded",
+    chips: ["Unencoded OAuth URL", "URL-encode values", "Two approvals"],
   },
 ];
 
@@ -585,11 +632,11 @@ function MergedBook() {
 function StatsRow() {
   const opened = CONTRIBUTIONS.length;
   const merged = CONTRIBUTIONS.filter((c) => c.status === "merged").length;
-  const approved = CONTRIBUTIONS.filter((c) => c.status === "approved").length;
+  const inReview = CONTRIBUTIONS.filter((c) => c.status !== "merged").length;
   const stats = [
     { value: opened, label: "PRs opened" },
     { value: merged, label: "merged", hot: true },
-    { value: approved, label: "approved" },
+    { value: inReview, label: "in review" },
     { value: ORGS.length, label: "organisations" },
     { value: 10, label: "issues filed" },
   ];
@@ -634,7 +681,7 @@ function PRTracker() {
           <GitPullRequest className="h-4 w-4 text-green-400" /> pull-requests
         </div>
         <div className="oss-filters" role="tablist" aria-label="Filter pull requests">
-          {FILTERS.map((f) => {
+          {FILTERS.filter((f) => f.key === "all" || CONTRIBUTIONS.some((c) => c.status === f.key)).map((f) => {
             const count = f.key === "all" ? CONTRIBUTIONS.length : CONTRIBUTIONS.filter((c) => c.status === f.key).length;
             const active = filter === f.key;
             return (
