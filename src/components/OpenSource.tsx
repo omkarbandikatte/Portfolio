@@ -44,7 +44,7 @@ const CONTRIBUTIONS: Contribution[] = [
   { org: "microsoft", repo: "kiota-serialization-form-go", pr: 181, status: "merged", lang: "Go", summary: "WriteTimeValue dropped fractional seconds (same bug as json-go #247)", note: "Merged 2026-11-30" },
   { org: "microsoft", repo: "kiota-abstractions-go", pr: 333, status: "merged", lang: "Go", summary: "Time-slice path parameters ignored sanitizing, and a nil entry panicked", note: "Merged 2026-11-30" },
   { org: "slackapi", repo: "python-slack-sdk", pr: 2082, issue: 2081, status: "approved", lang: "Python", summary: "AuthorizeUrlGenerator didn't URL-encode redirect_uri, state and other query values", note: "Milestone 3.48.1" },
-  { org: "microsoft", repo: "kiota-abstractions-go", pr: 332, status: "approved", lang: "Go", summary: "Date-time query and path parameters were rounded down to the second", note: "Approved 2026-11-30" },
+  { org: "microsoft", repo: "kiota-abstractions-go", pr: 332, status: "review", lang: "Go", summary: "Date-time query and path parameters were rounded down to the second (conflict fixed, awaiting re-approval)", note: "Needs re-approval" },
   { org: "slackapi", repo: "bolt-python", pr: 1629, issue: 1628, status: "review", lang: "Python", summary: "Form bodies containing the word \"payload\" were parsed as empty", note: "Milestone \"next\"" },
   { org: "meta", repo: "prophet", pr: 2796, status: "review", lang: "Python", summary: "plot_plotly raised ValueError on every call because of DataFrame truthiness" },
   { org: "py-why", repo: "EconML", pr: 1090, status: "review", lang: "Python", summary: "individualized_policy didn't scale treatment costs for continuous treatments" },
@@ -72,6 +72,7 @@ const ACTIVITY = [
   { date: "11-28", text: "google/go-github #4738 MERGED · 5 merged PRs", highlight: true },
   { date: "11-29", text: "adk-python #8430: applied a reviewer's fallback suggestion" },
   { date: "11-30", text: "kiota form-go #181 + abstractions-go #333 MERGED · 7 merged", highlight: true },
+  { date: "11-30", text: "abstractions-go #332: resolved merge conflict, awaiting re-approval" },
 ];
 
 const STATUS_META: Record<PRStatus, { label: string; className: string; Icon: typeof GitMerge }> = {
