@@ -41,7 +41,10 @@ const CONTRIBUTIONS: Contribution[] = [
   { org: "microsoft", repo: "kiota-serialization-json-go", pr: 247, status: "merged", lang: "Go", summary: "WriteTimeValue dropped fractional seconds, so round trips lost precision", note: "Merged 2026-11-27" },
   { org: "microsoft", repo: "kiota-typescript", pr: 2243, status: "merged", lang: "TypeScript", summary: "RedirectHandler treated relative URLs containing :// as absolute", note: "Merged 2026-11-27" },
   { org: "google", repo: "go-github", pr: 4738, issue: 4737, status: "merged", lang: "Go", summary: "Invitation teams URL never decoded because of a wrong JSON tag", note: "Merged 2026-11-28" },
+  { org: "microsoft", repo: "kiota-serialization-form-go", pr: 181, status: "merged", lang: "Go", summary: "WriteTimeValue dropped fractional seconds (same bug as json-go #247)", note: "Merged 2026-11-30" },
+  { org: "microsoft", repo: "kiota-abstractions-go", pr: 333, status: "merged", lang: "Go", summary: "Time-slice path parameters ignored sanitizing, and a nil entry panicked", note: "Merged 2026-11-30" },
   { org: "slackapi", repo: "python-slack-sdk", pr: 2082, issue: 2081, status: "approved", lang: "Python", summary: "AuthorizeUrlGenerator didn't URL-encode redirect_uri, state and other query values", note: "Milestone 3.48.1" },
+  { org: "microsoft", repo: "kiota-abstractions-go", pr: 332, status: "approved", lang: "Go", summary: "Date-time query and path parameters were rounded down to the second", note: "Approved 2026-11-30" },
   { org: "slackapi", repo: "bolt-python", pr: 1629, issue: 1628, status: "review", lang: "Python", summary: "Form bodies containing the word \"payload\" were parsed as empty", note: "Milestone \"next\"" },
   { org: "meta", repo: "prophet", pr: 2796, status: "review", lang: "Python", summary: "plot_plotly raised ValueError on every call because of DataFrame truthiness" },
   { org: "py-why", repo: "EconML", pr: 1090, status: "review", lang: "Python", summary: "individualized_policy didn't scale treatment costs for continuous treatments" },
@@ -49,9 +52,6 @@ const CONTRIBUTIONS: Contribution[] = [
   { org: "google", repo: "adk-js", pr: 1406, issue: 1405, status: "review", lang: "TypeScript", summary: "genaiSchemaToJsonSchema now admits null for nullable schemas" },
   { org: "google", repo: "adk-js", pr: 1409, issue: 1407, status: "review", lang: "TypeScript", summary: "toGeminiSchema kept description and constraints beside an optional anyOf" },
   { org: "google", repo: "adk-js", pr: 1410, issue: 1408, status: "review", lang: "TypeScript", summary: "deleteArtifact no longer deletes artifacts nested under the deleted name" },
-  { org: "microsoft", repo: "kiota-serialization-form-go", pr: 181, status: "review", lang: "Go", summary: "WriteTimeValue dropped fractional seconds (same bug as json-go #247)" },
-  { org: "microsoft", repo: "kiota-abstractions-go", pr: 332, status: "review", lang: "Go", summary: "Date-time query and path parameters were rounded down to the second" },
-  { org: "microsoft", repo: "kiota-abstractions-go", pr: 333, status: "review", lang: "Go", summary: "Time-slice path parameters ignored sanitizing, and a nil entry panicked" },
   { org: "google", repo: "adk-python", pr: 8430, status: "review", lang: "Python", summary: "OpenAPI $ref resolution ignored JSON Pointer escapes, silently dropping parameters" },
   { org: "google", repo: "adk-python", pr: 8431, status: "review", lang: "Python", summary: "ApigeeLlm sent Gemini-format tool schemas to OpenAI-compatible endpoints" },
   { org: "aws", repo: "aws-sdk-pandas", pr: 3595, status: "review", lang: "Python", summary: "copy_from_files raised UnsupportedType for Parquet/ORC map columns" },
@@ -70,6 +70,8 @@ const ACTIVITY = [
   { date: "11-28", text: "go-github #4738 gets its 2nd approval" },
   { date: "11-28", text: "7 new PRs: Kiota Go ×3, google/adk-python ×2, aws-sdk-pandas ×2" },
   { date: "11-28", text: "google/go-github #4738 MERGED · 5 merged PRs", highlight: true },
+  { date: "11-29", text: "adk-python #8430: applied a reviewer's fallback suggestion" },
+  { date: "11-30", text: "kiota form-go #181 + abstractions-go #333 MERGED · 7 merged", highlight: true },
 ];
 
 const STATUS_META: Record<PRStatus, { label: string; className: string; Icon: typeof GitMerge }> = {
@@ -250,6 +252,48 @@ const MERGED: MergedPR[] = [
     before: 'InvitationTeamURL  `json:"invitation_team_url"`',
     after: 'InvitationTeamsURL `json:"invitation_teams_url"`',
     chips: ["Silently empty field", "Tag fix + rename", "Fixture tests"],
+  },
+  {
+    org: "microsoft",
+    repo: "kiota-serialization-form-go",
+    pr: 181,
+    lang: "Go",
+    area: "Microsoft · form serialization",
+    mergedBy: "baywet",
+    title: "The same lost precision, one repo over",
+    story: (
+      <>
+        After json-go #247, the same bug turned up in the form serializer: <code className="oss-code">WriteTimeValue</code>{" "}
+        used <code className="oss-code">time.RFC3339</code>, so form-encoded times{" "}
+        <span className="oss-bad">dropped their fractional seconds</span>.
+      </>
+    ),
+    diffHead: "form_serialization_writer.go · WriteTimeValue",
+    diffTag: "+ write + round-trip test",
+    before: "time.RFC3339",
+    after: "time.RFC3339Nano",
+    chips: ["Lost precision", "RFC3339Nano", "Round-trip test"],
+  },
+  {
+    org: "microsoft",
+    repo: "kiota-abstractions-go",
+    pr: 333,
+    lang: "Go",
+    area: "Microsoft · request abstractions",
+    mergedBy: "baywet",
+    title: "The time list that skipped sanitizing",
+    story: (
+      <>
+        <code className="oss-code">GetUri</code> rebuilt slice path parameters from the original value instead of the
+        sanitized one, so time lists came out as <code className="oss-code">2022-08-01 00:00:00 +0000 UTC</code>, and a
+        nil entry <span className="oss-bad">panicked</span>.
+      </>
+    ),
+    diffHead: "GetUri → normalizeParameters",
+    diffTag: "+ nil-entry test",
+    before: "normalizeParameters(original value)",
+    after: "normalizeParameters(sanitized value)",
+    chips: ["Wrong format + panic", "Use sanitized value", "Nil-entry test"],
   },
 ];
 

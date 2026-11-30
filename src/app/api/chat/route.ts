@@ -36,12 +36,13 @@ Periscope Technologies Inc. | SDE Intern (January 2026 to May 2026, India)
 • Collaborated with product and frontend teams to deliver voice-enabled AI interactions, improving task completion speed by 30% for healthcare professionals.
 
 === OPEN SOURCE ===
-• 5 merged PRs. First merge: uber/causalml PR #1075 (merged 2026-11-27). Fixed a bug where TMLELearner.estimate_ate counted other treatment groups as control rows in multi-treatment settings, biasing ATE estimates. Added regression tests and updated the docs.
+• 7 merged PRs. First merge: uber/causalml PR #1075 (merged 2026-11-27). Fixed a bug where TMLELearner.estimate_ate counted other treatment groups as control rows in multi-treatment settings, biasing ATE estimates. Added regression tests and updated the docs.
 • Merged into Microsoft Kiota on 2026-11-27: kiota-python #925 (timedelta path/query parameters crashed RequestInformation.url), kiota-serialization-json-go #247 (preserve fractional seconds in time values) and kiota-typescript #2243 (RedirectHandler mis-detected relative URLs containing ://).
 • Merged into Google on 2026-11-28: google/go-github #4738 (fixed the JSON tag so the invitation teams URL decodes, shipped as a breaking rename to InvitationTeamsURL at the maintainer's request).
-• Approved: slackapi/python-slack-sdk #2082 (URL-encode authorize URL query values).
-• In review: PRs to Meta (prophet), Netflix (metaflow), Slack (bolt-python), py-why (EconML), Google (adk-js, adk-python), Microsoft (kiota-serialization-form-go, kiota-abstractions-go) and AWS (aws-sdk-pandas).
-• 20 PRs opened (5 merged, 1 approved, 14 in review) across 8 organisations: Uber, Meta, Google, Microsoft, Netflix, Slack, py-why and AWS.
+• Merged into Microsoft Kiota on 2026-11-30: kiota-serialization-form-go #181 (preserve fractional seconds in form-encoded times) and kiota-abstractions-go #333 (time-slice path parameters now use the sanitized value; nil entries no longer panic).
+• Approved: slackapi/python-slack-sdk #2082 (URL-encode authorize URL query values) and microsoft/kiota-abstractions-go #332 (keep fractional seconds in date-time query and path parameters).
+• In review: PRs to Meta (prophet), Netflix (metaflow), Slack (bolt-python), py-why (EconML), Google (adk-js, adk-python) and AWS (aws-sdk-pandas).
+• 20 PRs opened (7 merged, 2 approved, 11 in review) across 8 organisations: Uber, Meta, Google, Microsoft, Netflix, Slack, py-why and AWS.
 
 === PROJECTS ===
 1. FairHire - AI Interview Assistant | Next.js, Tailwind CSS, Vercel AI SDK, Gemini API, Whisper API
