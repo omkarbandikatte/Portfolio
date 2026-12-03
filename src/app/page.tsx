@@ -481,7 +481,9 @@ function CinematicIntro({ onComplete }: { onComplete: () => void }) {
 
 /* ───────────────────────── NAVBAR ───────────────────────── */
 
-const NAV_LINKS = ["About", "Skills", "Projects", "Experience", "OpenSource", "Achievements", "Education", "Resume", "Contact"];
+const navId = (link: string) => link.toLowerCase().replace(/ /g, "-");
+
+const NAV_LINKS = ["Why Hire Me", "Skills", "Projects", "Experience", "OpenSource", "Achievements", "Education", "Resume", "Contact"];
 
 function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -541,7 +543,7 @@ function Navbar() {
           {NAV_LINKS.filter((link) => !["Achievements", "Education"].includes(link)).map((l) => (
             <li key={l}>
               <motion.a
-                href={`#${l.toLowerCase()}`}
+                href={`#${navId(l)}`}
                 whileHover={{ scale: 1.05 }}
                 className="font-mono text-xs text-gray-500 transition-colors hover:text-green-400 tracking-wider"
               >
@@ -592,9 +594,9 @@ function Navbar() {
               {NAV_LINKS.map((link, index) => (
                 <a
                   key={link}
-                  href={`#${link.toLowerCase()}`}
+                  href={`#${navId(link)}`}
                   onClick={(event) =>
-                    handleMobileNavigation(event, link.toLowerCase())
+                    handleMobileNavigation(event, navId(link))
                   }
                   className="flex items-center gap-2 border-b border-white/[0.05] py-3 font-mono text-xs text-gray-400 transition-colors hover:text-green-400"
                 >
@@ -810,38 +812,108 @@ function BrandFilm() {
   );
 }
 
-/* ───────────────────────── ABOUT ───────────────────────── */
+/* ───────────────────────── WHY HIRE ME ───────────────────────── */
 
-function About() {
+const HIRE_REASONS = [
+  {
+    icon: Zap,
+    title: "I ship to production, not just demos",
+    text: "At Periscope I led Stryder, a multi-client analytics platform used by real clients. My FastAPI pipelines process 1,000+ records a day with sub-100ms reporting queries.",
+    proof: "1K+ records/day · <100ms",
+  },
+  {
+    icon: Code2,
+    title: "I can work in large codebases I didn't write",
+    text: "I have 9 merged pull requests in open-source projects from Microsoft, Google, Uber, and Slack. Each one meant reading unfamiliar code, reproducing a bug, and passing a strict maintainer review.",
+    proof: "9 merged upstream PRs",
+  },
+  {
+    icon: Layers3,
+    title: "I own the whole stack",
+    text: "Data, models, APIs, interfaces, and deployment. DocuMind and LeadIntel each go from raw data to a usable product, so I can pick up a ticket at any layer.",
+    proof: "Python · FastAPI · Next.js · Docker",
+  },
+  {
+    icon: BrainCircuit,
+    title: "I build AI that you can trust",
+    text: "I build RAG with hybrid retrieval and citations, agents that call tools, and self-verification. My LLM-assisted self-healing module made production pipelines 35% more reliable.",
+    proof: "+35% pipeline reliability",
+  },
+  {
+    icon: Database,
+    title: "I care about security and failure cases",
+    text: "I've shipped TOTP/2FA automation and encrypted credential handling, and fixed concurrent OTP race conditions. Provenyx inspects npm supply chains without running a single package.",
+    proof: "Security-first by default",
+  },
+  {
+    icon: Trophy,
+    title: "I deliver under pressure and lead people",
+    text: "Podium finishes at the Periscope and Xtract hackathons, a top-10 finish at HackWithMumbai, and Events Head of DJS Codestars, where I ran hackathons and workshops end to end.",
+    proof: "2 podiums · Club leadership",
+  },
+];
+
+function WhyHireMe() {
   return (
-    <Section id="about" label="// ABOUT" title="How I build">
+    <Section id="why-hire-me" label="// WHY_HIRE_ME" title="Why hire me">
       <div className="grid gap-5 lg:grid-cols-[1.3fr_0.7fr]">
         <motion.div variants={slideInLeft} className="bento-panel p-7 sm:p-10">
           <div className="mb-12 flex items-center justify-between">
-            <BrainCircuit className="h-8 w-8 text-green-400" />
-            <span className="font-mono text-[10px] tracking-[0.2em] text-gray-600">ENGINEER PROFILE / 01</span>
+            <Sparkles className="h-8 w-8 text-green-400" />
+            <span className="font-mono text-[10px] tracking-[0.2em] text-gray-600">THE SHORT VERSION / 01</span>
           </div>
           <p className="max-w-3xl text-2xl font-semibold leading-[1.35] tracking-[-0.025em] text-gray-200 sm:text-4xl">
-            I build <span className="text-green-300">complete AI products</span>, not isolated demos. I take them from data and models to APIs and interfaces.
+            You get an engineer who has <span className="text-green-300">already shipped AI to production</span>, and who keeps improving it after launch.
           </p>
-          <p className="mt-8 max-w-2xl text-base leading-7 text-gray-500">{INFO.about}</p>
+          <p className="mt-8 max-w-2xl text-base leading-7 text-gray-500">
+            Many candidates can show you a notebook or a tutorial clone. I can show you production pipelines that real clients rely on,
+            fixes merged into codebases maintained by Microsoft and Google, and products I designed, built, and deployed myself.
+            I learn fast, I communicate clearly, and I care about the details that keep software running after launch.
+          </p>
         </motion.div>
-        <motion.div variants={slideInRight} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-1">
-          {[
-            { icon: Sparkles, title: "AI systems", text: "RAG, agents, evaluation, and trust-aware workflows." },
-            { icon: Layers3, title: "Product engineering", text: "Frontends, APIs, databases, cloud services, and deployment." },
-            { icon: Zap, title: "Production engineering", text: "Performance, reliability, monitoring, security, and maintainable delivery." },
-          ].map((item, index) => (
-            <div key={item.title} className="bento-panel group p-6">
-              <div className="flex items-start justify-between">
-                <item.icon className="h-5 w-5 text-cyan-400" />
-                <span className="font-mono text-[10px] text-gray-700">0{index + 1}</span>
-              </div>
-              <h3 className="mt-7 text-lg font-bold text-white">{item.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-gray-500">{item.text}</p>
+        <motion.div variants={slideInRight} className="bento-panel flex flex-col justify-between p-7">
+          <div>
+            <span className="font-mono text-[10px] tracking-[0.2em] text-gray-600">WHAT YOU GET FROM DAY ONE</span>
+            <ul className="mt-6 space-y-4">
+              {[
+                "Contributions from week one, with no long ramp-up",
+                "Clear written updates, PRs, and docs",
+                "Ownership from the first idea through deployment",
+                "Curiosity, and a habit of shipping",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3 text-sm leading-6 text-gray-300">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-400" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#contact" className="hero-primary-button group">
+              Let&apos;s talk
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </a>
+            <a href="/resume" target="_blank" rel="noopener noreferrer" className="hero-icon-button" aria-label="Open resume">
+              <ArrowUpRight className="h-5 w-5" />
+            </a>
+          </div>
+        </motion.div>
+      </div>
+
+      <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {HIRE_REASONS.map((item, index) => (
+          <motion.div key={item.title} variants={fadeUpDelay(index * 0.06)} className="bento-panel group flex flex-col p-6">
+            <div className="flex items-start justify-between">
+              <item.icon className="h-5 w-5 text-cyan-400" />
+              <span className="font-mono text-[10px] text-gray-700">0{index + 1}</span>
             </div>
-          ))}
-        </motion.div>
+            <h3 className="mt-7 text-lg font-bold text-white">{item.title}</h3>
+            <p className="mt-2 flex-1 text-sm leading-6 text-gray-500">{item.text}</p>
+            <span className="mt-5 inline-flex w-fit rounded border border-green-500/20 bg-green-500/[0.05] px-2.5 py-1 font-mono text-[10px] tracking-wider text-green-300/80">
+              {item.proof}
+            </span>
+          </motion.div>
+        ))}
       </div>
     </Section>
   );
@@ -1407,7 +1479,7 @@ export default function Home() {
       <main className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
         <Hero />
         <BrandFilm />
-        <About />
+        <WhyHireMe />
         <Skills />
         <Projects />
         <Experience />
