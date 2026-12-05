@@ -47,7 +47,7 @@ const INFO = {
   linkedin: "https://linkedin.com/in/omkarbandikatte",
   avatar: "/avatar.jpg",
   about:
-    "I build production-ready AI systems, including RAG pipelines, tool-calling agents, automation workflows, and the full-stack products around them. As a Computer Science (Data Science) student at DJSCE and former SDE Intern at Periscope Technologies, I have worked on e-commerce analytics, recruiting tools, research assistants, and computer vision applications.",
+    "I build production-ready AI systems, including RAG pipelines, tool-calling agents, automation workflows, and the full-stack products around them. As a Computer Science (Data Science) student at DJSCE and SDE Intern at Periscope Technologies, I have worked on e-commerce analytics, recruiting tools, research assistants, and computer vision applications.",
 };
 
 const SKILLS = {
@@ -173,7 +173,7 @@ const EXPERIENCE = [
     role: "SDE Intern",
     company: "Periscope Technologies Inc.",
     location: "India",
-    period: "Jan 2026 to May 2026",
+    period: "Jan 2026 to Present",
     points: [
       "Led development of Stryder, a multi-client e-commerce analytics platform, building Playwright automation across Blinkit, Zepto, Instamart, BigBasket, Amazon, and Flipkart Minutes.",
       "Built FastAPI data pipelines processing 1,000+ records per day, with consolidated reporting in Azure Blob Storage and PostgreSQL and sub-100ms reporting queries.",

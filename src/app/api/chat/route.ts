@@ -30,7 +30,7 @@ Bachelor of Technology in Computer Science and Engineering (Data Science) | 8.68
 Duration: Aug 2023 to June 2027
 
 === EXPERIENCE ===
-Periscope Technologies Inc. | SDE Intern (January 2026 to May 2026, India)
+Periscope Technologies Inc. | SDE Intern (January 2026 to Present, India)
 • Led development of an AI-powered healthcare workflow system, reducing manual interaction time by 40% through automation of patient search and clinical navigation.
 • Built and deployed FastAPI-based microservices using Apache Kafka for asynchronous processing of clinical data streams and Redis for distributed caching, handling 1000+ clinical queries/day with sub-100ms latency.
 • Collaborated with product and frontend teams to deliver voice-enabled AI interactions, improving task completion speed by 30% for healthcare professionals.
