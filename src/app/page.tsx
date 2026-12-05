@@ -824,8 +824,8 @@ const HIRE_REASONS = [
   {
     icon: Code2,
     title: "I can work in large codebases I didn't write",
-    text: "I have 9 merged pull requests in open-source projects from Microsoft, Google, Uber, and Slack. Each one meant reading unfamiliar code, reproducing a bug, and passing a strict maintainer review.",
-    proof: "9 merged upstream PRs",
+    text: "I have 10 merged pull requests in open-source projects from Microsoft, Google, Meta, Uber, and Slack. Each one meant reading unfamiliar code, reproducing a bug, and passing a strict maintainer review.",
+    proof: "10 merged upstream PRs",
   },
   {
     icon: Layers3,

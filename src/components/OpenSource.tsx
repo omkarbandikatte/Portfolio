@@ -45,20 +45,22 @@ const CONTRIBUTIONS: Contribution[] = [
   { org: "microsoft", repo: "kiota-abstractions-go", pr: 333, status: "merged", lang: "Go", summary: "Time-slice path parameters ignored sanitizing, and a nil entry panicked", note: "Merged 2026-11-30" },
   { org: "microsoft", repo: "kiota-abstractions-go", pr: 332, status: "merged", lang: "Go", summary: "Date-time query and path parameters were rounded down to the second", note: "Merged 2026-11-30" },
   { org: "slackapi", repo: "python-slack-sdk", pr: 2082, issue: 2081, status: "merged", lang: "Python", summary: "AuthorizeUrlGenerator didn't URL-encode redirect_uri, state and other query values", note: "Merged 2026-11-30" },
+  { org: "meta", repo: "prophet", pr: 2796, status: "merged", lang: "Python", summary: "plot_plotly raised ValueError on every call because of DataFrame truthiness", note: "Merged 2026-12-05" },
   { org: "slackapi", repo: "bolt-python", pr: 1629, issue: 1628, status: "review", lang: "Python", summary: "Form bodies containing the word \"payload\" were parsed as empty", note: "Milestone \"next\"" },
-  { org: "meta", repo: "prophet", pr: 2796, status: "review", lang: "Python", summary: "plot_plotly raised ValueError on every call because of DataFrame truthiness" },
   { org: "py-why", repo: "EconML", pr: 1090, status: "review", lang: "Python", summary: "individualized_policy didn't scale treatment costs for continuous treatments" },
   { org: "Netflix", repo: "metaflow", pr: 3459, issue: 3458, status: "review", lang: "Python", summary: "Card tables added \"...\" to every value in a column with one long value" },
   { org: "google", repo: "adk-js", pr: 1406, issue: 1405, status: "review", lang: "TypeScript", summary: "genaiSchemaToJsonSchema now admits null for nullable schemas" },
   { org: "google", repo: "adk-js", pr: 1409, issue: 1407, status: "review", lang: "TypeScript", summary: "toGeminiSchema kept description and constraints beside an optional anyOf" },
-  { org: "google", repo: "adk-js", pr: 1410, issue: 1408, status: "review", lang: "TypeScript", summary: "deleteArtifact no longer deletes artifacts nested under the deleted name" },
+  { org: "google", repo: "adk-js", pr: 1410, issue: 1408, status: "review", lang: "TypeScript", summary: "deleteArtifact no longer deletes artifacts nested under the deleted name", note: "Reviewed by Google, nits applied" },
   { org: "google", repo: "adk-python", pr: 8430, status: "review", lang: "Python", summary: "OpenAPI $ref resolution ignored JSON Pointer escapes, silently dropping parameters" },
   { org: "google", repo: "adk-python", pr: 8431, status: "review", lang: "Python", summary: "ApigeeLlm sent Gemini-format tool schemas to OpenAI-compatible endpoints" },
   { org: "aws", repo: "aws-sdk-pandas", pr: 3595, status: "review", lang: "Python", summary: "copy_from_files raised UnsupportedType for Parquet/ORC map columns" },
   { org: "aws", repo: "aws-sdk-pandas", pr: 3596, status: "review", lang: "Python", summary: "Athena query cache lowercased string literals, so 'bob' returned results for 'Bob'" },
+  { org: "frappe", repo: "crm", pr: 3836, status: "review", lang: "Python", summary: "get_sla never selected the default column, so a default SLA could beat a matching conditional SLA" },
+  { org: "frappe", repo: "insights", pr: 1640, status: "review", lang: "TypeScript", summary: "\"Last/Next month\" formatting picked the wrong month on the 29th–31st; \"Bottom N\" of 0 highlighted every cell" },
 ];
 
-const ORGS = ["Uber", "Meta", "Google", "Microsoft", "Netflix", "Slack", "py-why", "AWS"];
+const ORGS = ["Uber", "Meta", "Google", "Microsoft", "Netflix", "Slack", "py-why", "AWS", "Frappe"];
 
 const ACTIVITY = [
   { date: "11-23", text: "google/adk-js: 3 issues + PRs #1406, #1409, #1410" },
@@ -74,6 +76,9 @@ const ACTIVITY = [
   { date: "11-30", text: "kiota form-go #181 + abstractions-go #333 MERGED · 7 merged", highlight: true },
   { date: "11-30", text: "abstractions-go #332: resolved merge conflict with #333" },
   { date: "11-30", text: "kiota abstractions-go #332 + python-slack-sdk #2082 MERGED · 9 merged", highlight: true },
+  { date: "12-01", text: "adk-js #1410 reviewed by Google: nits applied and pushed" },
+  { date: "12-03", text: "2 new PRs: frappe/crm #3836, frappe/insights #1640" },
+  { date: "12-05", text: "meta/prophet #2796 MERGED · 10 merged", highlight: true },
 ];
 
 const STATUS_META: Record<PRStatus, { label: string; className: string; Icon: typeof GitMerge }> = {
@@ -342,6 +347,28 @@ const MERGED: MergedPR[] = [
     before: "query values inserted as-is",
     after: "every query value URL-encoded",
     chips: ["Unencoded OAuth URL", "URL-encode values", "Two approvals"],
+  },
+  {
+    org: "meta",
+    repo: "prophet",
+    pr: 2796,
+    commit: "04ee251",
+    lang: "Python",
+    area: "Meta · time-series forecasting",
+    mergedBy: "tcuongd",
+    title: "The plot that always crashed",
+    story: (
+      <>
+        <code className="oss-code">plot_plotly</code> raised <span className="oss-bad">ValueError</span> on every call,
+        because <code className="oss-code">assert m.history</code> asks a pandas DataFrame for its truthiness, which is
+        ambiguous.
+      </>
+    ),
+    diffHead: "python/prophet/plot.py",
+    diffTag: "+ plotly forecast test",
+    before: "assert m.history",
+    after: "assert m.history is not None",
+    chips: ["Crash on every call", "Explicit None check", "Plotly test"],
   },
 ];
 
