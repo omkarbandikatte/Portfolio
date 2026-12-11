@@ -46,18 +46,18 @@ const CONTRIBUTIONS: Contribution[] = [
   { org: "microsoft", repo: "kiota-abstractions-go", pr: 332, status: "merged", lang: "Go", summary: "Date-time query and path parameters were rounded down to the second", note: "Merged 2026-11-30" },
   { org: "slackapi", repo: "python-slack-sdk", pr: 2082, issue: 2081, status: "merged", lang: "Python", summary: "AuthorizeUrlGenerator didn't URL-encode redirect_uri, state and other query values", note: "Merged 2026-11-30" },
   { org: "meta", repo: "prophet", pr: 2796, status: "merged", lang: "Python", summary: "plot_plotly raised ValueError on every call because of DataFrame truthiness", note: "Merged 2026-12-05" },
-  { org: "slackapi", repo: "bolt-python", pr: 1629, issue: 1628, status: "review", lang: "Python", summary: "Form bodies containing the word \"payload\" were parsed as empty", note: "Milestone \"next\"" },
+  { org: "frappe", repo: "insights", pr: 1640, status: "merged", lang: "TypeScript", summary: "\"Last/Next month\" formatting picked the wrong month on the 29th–31st; \"Bottom N\" of 0 highlighted every cell", note: "Merged 2026-12-07 · v3.52.0" },
+  { org: "slackapi", repo: "bolt-python", pr: 1629, issue: 1628, status: "review", lang: "Python", summary: "Form bodies containing the word \"payload\" were parsed as empty", note: "Milestone \"next\" · CI green" },
   { org: "py-why", repo: "EconML", pr: 1090, status: "review", lang: "Python", summary: "individualized_policy didn't scale treatment costs for continuous treatments" },
   { org: "Netflix", repo: "metaflow", pr: 3459, issue: 3458, status: "review", lang: "Python", summary: "Card tables added \"...\" to every value in a column with one long value" },
   { org: "google", repo: "adk-js", pr: 1406, issue: 1405, status: "review", lang: "TypeScript", summary: "genaiSchemaToJsonSchema now admits null for nullable schemas" },
   { org: "google", repo: "adk-js", pr: 1409, issue: 1407, status: "review", lang: "TypeScript", summary: "toGeminiSchema kept description and constraints beside an optional anyOf" },
-  { org: "google", repo: "adk-js", pr: 1410, issue: 1408, status: "review", lang: "TypeScript", summary: "deleteArtifact no longer deletes artifacts nested under the deleted name", note: "Reviewed by Google, nits applied" },
+  { org: "google", repo: "adk-js", pr: 1410, issue: 1408, status: "review", lang: "TypeScript", summary: "deleteArtifact no longer deletes artifacts nested under the deleted name", note: "Reviewed by Google, nits applied, conflict resolved" },
   { org: "google", repo: "adk-python", pr: 8430, status: "review", lang: "Python", summary: "OpenAPI $ref resolution ignored JSON Pointer escapes, silently dropping parameters" },
   { org: "google", repo: "adk-python", pr: 8431, status: "review", lang: "Python", summary: "ApigeeLlm sent Gemini-format tool schemas to OpenAI-compatible endpoints" },
   { org: "aws", repo: "aws-sdk-pandas", pr: 3595, status: "review", lang: "Python", summary: "copy_from_files raised UnsupportedType for Parquet/ORC map columns" },
   { org: "aws", repo: "aws-sdk-pandas", pr: 3596, status: "review", lang: "Python", summary: "Athena query cache lowercased string literals, so 'bob' returned results for 'Bob'" },
   { org: "frappe", repo: "crm", pr: 3836, status: "review", lang: "Python", summary: "get_sla never selected the default column, so a default SLA could beat a matching conditional SLA" },
-  { org: "frappe", repo: "insights", pr: 1640, status: "review", lang: "TypeScript", summary: "\"Last/Next month\" formatting picked the wrong month on the 29th–31st; \"Bottom N\" of 0 highlighted every cell" },
 ];
 
 const ORGS = ["Uber", "Meta", "Google", "Microsoft", "Netflix", "Slack", "py-why", "AWS", "Frappe"];
@@ -79,6 +79,8 @@ const ACTIVITY = [
   { date: "12-01", text: "adk-js #1410 reviewed by Google: nits applied and pushed" },
   { date: "12-03", text: "2 new PRs: frappe/crm #3836, frappe/insights #1640" },
   { date: "12-05", text: "meta/prophet #2796 MERGED · 10 merged", highlight: true },
+  { date: "12-07", text: "frappe/insights #1640 MERGED · 11 merged", highlight: true },
+  { date: "12-11", text: "insights #1640 ships in v3.52.0 · adk-js #1410 conflict resolved" },
 ];
 
 const STATUS_META: Record<PRStatus, { label: string; className: string; Icon: typeof GitMerge }> = {
@@ -369,6 +371,29 @@ const MERGED: MergedPR[] = [
     before: "assert m.history",
     after: "assert m.history is not None",
     chips: ["Crash on every call", "Explicit None check", "Plotly test"],
+  },
+  {
+    org: "frappe",
+    repo: "insights",
+    pr: 1640,
+    commit: "9c2ecdc",
+    lang: "TypeScript",
+    area: "Frappe · BI dashboards",
+    mergedBy: "nextchamp-saqib",
+    tag: "Ships in v3.52.0",
+    title: "The month that rolled over",
+    story: (
+      <>
+        Conditional formatting&apos;s &ldquo;Last/Next month&rdquo; rules used <code className="oss-code">setMonth</code>{" "}
+        on today&apos;s date, so on the 29th–31st they <span className="oss-bad">picked the wrong month</span>. And
+        &ldquo;Bottom N&rdquo; with a count of 0 called <code className="oss-code">slice(-0)</code>, highlighting every cell.
+      </>
+    ),
+    diffHead: "formatting_utils.ts",
+    diffTag: "+ 4 vitest tests",
+    before: "date.setMonth(m ± 1) · values.slice(-n)",
+    after: "build months from the 1st · guard n > 0",
+    chips: ["Wrong month + all cells", "Month-safe dates", "Vitest tests"],
   },
 ];
 
