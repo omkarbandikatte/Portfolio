@@ -687,7 +687,7 @@ function MergedBook() {
         <div ref={tocRef} className="oss-toc" role="tablist" aria-label="Chapters">
           {MERGED.map((m, i) => (
             <button
-              key={m.repo}
+              key={`${m.repo}#${m.pr}`}
               type="button"
               role="tab"
               aria-selected={shown === i}
