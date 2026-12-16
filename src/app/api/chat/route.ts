@@ -36,15 +36,16 @@ Periscope Technologies Inc. | Software Engineer Intern (February 2026 to Present
 • Collaborated with product and frontend teams to deliver voice-enabled AI interactions, improving task completion speed by 30% for healthcare professionals.
 
 === OPEN SOURCE ===
-• 11 merged PRs. First merge: uber/causalml PR #1075 (merged 2026-11-27). Fixed a bug where TMLELearner.estimate_ate counted other treatment groups as control rows in multi-treatment settings, biasing ATE estimates. Added regression tests and updated the docs.
+• 12 merged PRs. First merge: uber/causalml PR #1075 (merged 2026-11-27). Fixed a bug where TMLELearner.estimate_ate counted other treatment groups as control rows in multi-treatment settings, biasing ATE estimates. Added regression tests and updated the docs.
 • Merged into Microsoft Kiota on 2026-11-27: kiota-python #925 (timedelta path/query parameters crashed RequestInformation.url), kiota-serialization-json-go #247 (preserve fractional seconds in time values) and kiota-typescript #2243 (RedirectHandler mis-detected relative URLs containing ://).
 • Merged into Google on 2026-11-28: google/go-github #4738 (fixed the JSON tag so the invitation teams URL decodes, shipped as a breaking rename to InvitationTeamsURL at the maintainer's request).
 • Merged into Microsoft Kiota on 2026-11-30: kiota-serialization-form-go #181 (preserve fractional seconds in form-encoded times) and kiota-abstractions-go #333 (time-slice path parameters now use the sanitized value; nil entries no longer panic).
-• Merged on 2026-11-30: microsoft/kiota-abstractions-go #332 (keep fractional seconds in date-time query and path parameters) and slackapi/python-slack-sdk #2082 (URL-encode authorize URL query values; ships in 3.48.1). All 7 of his Microsoft Kiota PRs are merged.
+• Merged on 2026-11-30: microsoft/kiota-abstractions-go #332 (keep fractional seconds in date-time query and path parameters) and slackapi/python-slack-sdk #2082 (URL-encode authorize URL query values; ships in 3.48.1). All 6 of his Microsoft Kiota PRs are merged.
 • Merged into Meta on 2026-12-05: meta/prophet #2796 (plot_plotly raised ValueError on every call because it checked a DataFrame's truthiness; now uses explicit None checks).
 • Merged into Frappe on 2026-12-07: frappe/insights #1640 (conditional formatting "Last/Next month" picked the wrong month on the 29th-31st, and "Bottom N" with a count of 0 highlighted every cell). Released in insights v3.52.0.
-• In review: PRs to Netflix (metaflow), Slack (bolt-python), py-why (EconML), Google (adk-js, adk-python), AWS (aws-sdk-pandas) and Frappe (crm).
-• 22 PRs opened (11 merged, 11 in review) across 9 organisations: Uber, Meta, Google, Microsoft, Netflix, Slack, py-why, AWS and Frappe.
+• Merged into Slack on 2026-12-16: slackapi/bolt-python #1629 (form-encoded requests, such as slash commands, with the word "payload" in a value were parsed as an empty body). Milestone 1.31.2.
+• In review: PRs to Netflix (metaflow), py-why (EconML), Google (adk-js, adk-python), AWS (aws-sdk-pandas) and Frappe (crm).
+• 22 PRs opened (12 merged, 10 in review) across 9 organisations: Uber, Meta, Google, Microsoft, Netflix, Slack, py-why, AWS and Frappe.
 
 === PROJECTS ===
 1. FairHire - AI Interview Assistant | Next.js, Tailwind CSS, Vercel AI SDK, Gemini API, Whisper API
