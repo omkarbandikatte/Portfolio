@@ -55,7 +55,7 @@ const CONTRIBUTIONS: Contribution[] = [
   { org: "google", repo: "adk-js", pr: 1410, issue: 1408, status: "review", lang: "TypeScript", summary: "deleteArtifact no longer deletes artifacts nested under the deleted name", note: "Reviewed by Google, nits applied, conflict resolved" },
   { org: "google", repo: "adk-python", pr: 8430, status: "review", lang: "Python", summary: "OpenAPI $ref resolution ignored JSON Pointer escapes, silently dropping parameters" },
   { org: "google", repo: "adk-python", pr: 8431, status: "review", lang: "Python", summary: "ApigeeLlm sent Gemini-format tool schemas to OpenAI-compatible endpoints" },
-  { org: "aws", repo: "aws-sdk-pandas", pr: 3595, status: "review", lang: "Python", summary: "copy_from_files raised UnsupportedType for Parquet/ORC map columns" },
+  { org: "aws", repo: "aws-sdk-pandas", pr: 3595, status: "review", lang: "Python", summary: "copy_from_files raised UnsupportedType for Parquet/ORC map columns", note: "Conflict with main resolved" },
   { org: "aws", repo: "aws-sdk-pandas", pr: 3596, status: "review", lang: "Python", summary: "Athena query cache lowercased string literals, so 'bob' returned results for 'Bob'", note: "Reviewed by a maintainer, changes pushed, CI green" },
   { org: "frappe", repo: "crm", pr: 3836, status: "review", lang: "Python", summary: "get_sla never selected the default column, so a default SLA could beat a matching conditional SLA" },
 ];
@@ -84,6 +84,7 @@ const ACTIVITY = [
   { date: "12-16", text: "slackapi/bolt-python #1629 MERGED · 12 merged", highlight: true },
   { date: "12-16", text: "aws-sdk-pandas #3596: maintainer's exact-match request applied" },
   { date: "12-17", text: "bolt-python #1629 shipped in v1.31.2 · aws-sdk-pandas #3596 CI green" },
+  { date: "12-17", text: "aws-sdk-pandas #3595: resolved merge conflict with main" },
 ];
 
 const STATUS_META: Record<PRStatus, { label: string; className: string; Icon: typeof GitMerge }> = {
