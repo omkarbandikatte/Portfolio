@@ -47,7 +47,7 @@ const CONTRIBUTIONS: Contribution[] = [
   { org: "slackapi", repo: "python-slack-sdk", pr: 2082, issue: 2081, status: "merged", lang: "Python", summary: "AuthorizeUrlGenerator didn't URL-encode redirect_uri, state and other query values", note: "Merged 2026-11-30" },
   { org: "meta", repo: "prophet", pr: 2796, status: "merged", lang: "Python", summary: "plot_plotly raised ValueError on every call because of DataFrame truthiness", note: "Merged 2026-12-05" },
   { org: "frappe", repo: "insights", pr: 1640, status: "merged", lang: "TypeScript", summary: "\"Last/Next month\" formatting picked the wrong month on the 29th–31st; \"Bottom N\" of 0 highlighted every cell", note: "Merged 2026-12-07 · v3.52.0" },
-  { org: "slackapi", repo: "bolt-python", pr: 1629, issue: 1628, status: "merged", lang: "Python", summary: "Form bodies containing the word \"payload\" were parsed as empty", note: "Merged 2026-12-16" },
+  { org: "slackapi", repo: "bolt-python", pr: 1629, issue: 1628, status: "merged", lang: "Python", summary: "Form bodies containing the word \"payload\" were parsed as empty", note: "Merged 2026-12-16 · v1.31.2" },
   { org: "py-why", repo: "EconML", pr: 1090, status: "review", lang: "Python", summary: "individualized_policy didn't scale treatment costs for continuous treatments" },
   { org: "Netflix", repo: "metaflow", pr: 3459, issue: 3458, status: "review", lang: "Python", summary: "Card tables added \"...\" to every value in a column with one long value" },
   { org: "google", repo: "adk-js", pr: 1406, issue: 1405, status: "review", lang: "TypeScript", summary: "genaiSchemaToJsonSchema now admits null for nullable schemas" },
@@ -56,7 +56,7 @@ const CONTRIBUTIONS: Contribution[] = [
   { org: "google", repo: "adk-python", pr: 8430, status: "review", lang: "Python", summary: "OpenAPI $ref resolution ignored JSON Pointer escapes, silently dropping parameters" },
   { org: "google", repo: "adk-python", pr: 8431, status: "review", lang: "Python", summary: "ApigeeLlm sent Gemini-format tool schemas to OpenAI-compatible endpoints" },
   { org: "aws", repo: "aws-sdk-pandas", pr: 3595, status: "review", lang: "Python", summary: "copy_from_files raised UnsupportedType for Parquet/ORC map columns" },
-  { org: "aws", repo: "aws-sdk-pandas", pr: 3596, status: "review", lang: "Python", summary: "Athena query cache lowercased string literals, so 'bob' returned results for 'Bob'", note: "Reviewed by a maintainer, changes pushed" },
+  { org: "aws", repo: "aws-sdk-pandas", pr: 3596, status: "review", lang: "Python", summary: "Athena query cache lowercased string literals, so 'bob' returned results for 'Bob'", note: "Reviewed by a maintainer, changes pushed, CI green" },
   { org: "frappe", repo: "crm", pr: 3836, status: "review", lang: "Python", summary: "get_sla never selected the default column, so a default SLA could beat a matching conditional SLA" },
 ];
 
@@ -83,6 +83,7 @@ const ACTIVITY = [
   { date: "12-11", text: "insights #1640 ships in v3.52.0 · adk-js #1410 conflict resolved" },
   { date: "12-16", text: "slackapi/bolt-python #1629 MERGED · 12 merged", highlight: true },
   { date: "12-16", text: "aws-sdk-pandas #3596: maintainer's exact-match request applied" },
+  { date: "12-17", text: "bolt-python #1629 shipped in v1.31.2 · aws-sdk-pandas #3596 CI green" },
 ];
 
 const STATUS_META: Record<PRStatus, { label: string; className: string; Icon: typeof GitMerge }> = {
@@ -406,7 +407,7 @@ const MERGED: MergedPR[] = [
     lang: "Python",
     area: "Slack · app framework",
     mergedBy: "zimeg",
-    tag: "Milestone 1.31.2",
+    tag: "Shipped in v1.31.2",
     title: "The word that emptied the request",
     story: (
       <>

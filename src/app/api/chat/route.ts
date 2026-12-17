@@ -43,7 +43,7 @@ Periscope Technologies Inc. | Software Engineer Intern (February 2026 to Present
 • Merged on 2026-11-30: microsoft/kiota-abstractions-go #332 (keep fractional seconds in date-time query and path parameters) and slackapi/python-slack-sdk #2082 (URL-encode authorize URL query values; ships in 3.48.1). All 6 of his Microsoft Kiota PRs are merged.
 • Merged into Meta on 2026-12-05: meta/prophet #2796 (plot_plotly raised ValueError on every call because it checked a DataFrame's truthiness; now uses explicit None checks).
 • Merged into Frappe on 2026-12-07: frappe/insights #1640 (conditional formatting "Last/Next month" picked the wrong month on the 29th-31st, and "Bottom N" with a count of 0 highlighted every cell). Released in insights v3.52.0.
-• Merged into Slack on 2026-12-16: slackapi/bolt-python #1629 (form-encoded requests, such as slash commands, with the word "payload" in a value were parsed as an empty body). Milestone 1.31.2.
+• Merged into Slack on 2026-12-16: slackapi/bolt-python #1629 (form-encoded requests, such as slash commands, with the word "payload" in a value were parsed as an empty body). Released in bolt-python v1.31.2.
 • In review: PRs to Netflix (metaflow), py-why (EconML), Google (adk-js, adk-python), AWS (aws-sdk-pandas) and Frappe (crm).
 • 22 PRs opened (12 merged, 10 in review) across 9 organisations: Uber, Meta, Google, Microsoft, Netflix, Slack, py-why, AWS and Frappe.
 
